@@ -1,9 +1,9 @@
 {
-  "description": "SC subproject export; hashes cover all other files relative to self_consistency/.",
+  "description": "Independent SC repository snapshot; hashes cover all other files.",
   "sha256": {
     ".gitignore": "f62c2eb1b4e37906ebb89d3b5dc7391a96d9411ebb023df09a2622f6c66ae24e",
-    "CONTRIBUTING.md": "d7401e12320bb6687bd094a39ae7162c80b951dee56fca2feb84cd34cb280944",
-    "README.md": "1a4cf9234ee3b7a181997a3d66b92633d8ded1665718d5a2e81ec82ef993e072",
+    "CONTRIBUTING.md": "cfda998734b3b042c63d940648640ba9faceb03596de2bdf2e8971001d3c599b",
+    "README.md": "5fba977cc7793ed18f2aff6dd2459b310940a2a87fb2860c116b972fcb106f28",
     "docs/HISTORICAL_ENVIRONMENT.md": "42334d7ed2a80542343ce9e5547f403e4533267962b8474cba396be94824a690",
     "requirements-eval.txt": "5b81aa80a91cae8b926ef34f2b8288ea224184e62c564cf43676ec8f9e4459c6",
     "requirements.txt": "27e0bf627d0d64d1b71c43e263f6f84bd82c868ab9516545ce0f97adf70c86b6",
