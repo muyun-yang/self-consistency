@@ -2,8 +2,8 @@
 
 Initial contribution: **Single and Self-Consistency (SC)** on MATH-500, including
 mathematical equivalence voting, scoring, token accounting and resumable logging.
-This is the independent Self-Consistency repository, synchronized into CACTest using
-Git subtree at `self_consistency/`. Other method owners maintain separate repos.
+This is the independent Self-Consistency repository, referenced by CACTest using
+a Git submodule at `self_consistency/`. Other method owners maintain separate repos.
 
 Run all commands below from this repository root (or from
 `CACTest/self_consistency/` when cloned through the parent repository).

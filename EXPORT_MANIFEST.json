@@ -2,8 +2,8 @@
   "description": "Independent SC repository snapshot; hashes cover all other files.",
   "sha256": {
     ".gitignore": "f62c2eb1b4e37906ebb89d3b5dc7391a96d9411ebb023df09a2622f6c66ae24e",
-    "CONTRIBUTING.md": "45315dfaa004d3f9dd599f5cbf5fefb9c9cb46b0fa1783d52e2d1de9de881e23",
-    "README.md": "64a684b866b9e7136833706d362292791b7e8fdd9f67239ea9f83843973c4738",
+    "CONTRIBUTING.md": "7906a8b2b900da545e24495b09209a2317aa5a841a0df57edb96637fb6e35de3",
+    "README.md": "8eaf4c1a209636f5bbe72739ea34cdaac3beb89ad5df366c9d67054d8b27d972",
     "docs/HISTORICAL_ENVIRONMENT.md": "42334d7ed2a80542343ce9e5547f403e4533267962b8474cba396be94824a690",
     "requirements-eval.txt": "5b81aa80a91cae8b926ef34f2b8288ea224184e62c564cf43676ec8f9e4459c6",
     "requirements.txt": "27e0bf627d0d64d1b71c43e263f6f84bd82c868ab9516545ce0f97adf70c86b6",
