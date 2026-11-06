@@ -1,8 +1,8 @@
 # Team collaboration
 
 This repository contains Single / Self-Consistency and the infrastructure it
-depends on. CACTest references a fixed commit of this repository as a submodule.
-Other method owners maintain their own repositories and add submodules to CACTest.
+depends on. CACTest imports a fixed snapshot of this repository using Git subtree.
+Other method owners maintain their own repositories and can synchronize their code into CACTest.
 The ownership notes below apply inside this SC subproject; they do not require
 other members to use this subproject's source layout.
 
@@ -31,6 +31,6 @@ python -m unittest discover -s tests -v
 These tests use saved or simulated generation rather than downloading a model.
 Actual model smoke runs and GPU benchmarks are separate checks.
 
-After pushing an SC change, update and commit the `self_consistency` pointer in
-CACTest if the team should use that version. A push here alone does not update
-the parent repository. Never commit environment directories or SSH credentials.
+After pushing an SC change, run `git subtree pull --prefix=self_consistency sc main --squash` in
+CACTest, then push CACTest if the team should use that version. The `sc` remote
+points to this repository. A push here alone does not update CACTest. Never commit environment directories or SSH credentials.
