@@ -1,0 +1,7 @@
+# Install a torch build compatible with your GPU/driver first if needed.
+# These ranges describe the API requirements, not a frozen reproduction lock.
+torch>=2.6
+transformers>=4.51
+accelerate>=1.0
+datasets>=3.0
+-r requirements-eval.txt
