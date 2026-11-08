@@ -5,7 +5,18 @@ import re
 from math_verify import LatexExtractionConfig, parse, verify
 from src.evaluation.normalization import normalize_math_answer
 
-EVALUATION_VERSION = "math500-v4-coordinate-spans"
+EVALUATION_VERSION = "math500-v5-wrapped-labels"
+
+# "Final answer:" labels, including the wrapped forms larger thinking models
+# (e.g. Qwen3-14B) write: markdown emphasis (**Final answer:** x,
+# **Final Answer**: x) or a LaTeX text command (\text{Final answer: } x).
+# Plain labels match exactly as in v4; for wrapped labels only the wrapper's
+# closer is skipped, and the answer is never rewritten or reduced to a number.
+_FINAL_ANSWER_LABEL = re.compile(
+    r"(?P<lead>\*\*|__)?(?P<cmd>\\(?:text|textbf|textit|mathrm|mathbf)\{[ \t]*)?"
+    r"final answer[ \t]*(?P<pre>\*\*|__)?[ \t]*[:=][ \t]*(?P<rest>[^\n]+)",
+    re.I,
+)
 
 
 def _text_label(answer):
@@ -47,6 +58,20 @@ def _clean_answer(answer):
     return answer
 
 
+def _unwrap_label_answer(match):
+    """Answer text after a final-answer label, minus the closers of a wrapped label."""
+    answer = match.group("rest")
+    if match.group("lead") or match.group("pre"):
+        # **Final answer:** x  |  **Final Answer**: x  |  **Final answer: x**
+        answer = re.sub(r"^(?:\*\*|__)[ \t]*", "", answer)
+        answer = re.sub(r"[ \t]*(?:\*\*|__)[ \t]*$", "", answer)
+    if match.group("cmd"):
+        # \text{Final answer: } x, also inside $...$, $$...$$, \(...\) or \[...\]
+        answer = re.sub(r"^\}[ \t]*", "", answer)
+        answer = re.sub(r"[ \t]*(?:\$\$?|\\\]|\\\))[ \t]*$", "", answer)
+    return answer
+
+
 def extract_math_answer(text):
     """Extract the last boxed/final answer without reducing it to a number."""
     # Restrict extraction to the response, excluding any Qwen thinking block.
@@ -64,9 +89,9 @@ def extract_math_answer(text):
                 candidates.append((match.start(), text[start:index]))
                 break
 
-    for match in re.finditer(r"final answer[ \t]*[:=][ \t]*([^\n]+)", text, re.I):
+    for match in _FINAL_ANSWER_LABEL.finditer(text):
         candidate = re.sub(
-            r"^(?:final answer[ \t]*[:=][ \t]*)+", "", match.group(1), flags=re.I
+            r"^(?:final answer[ \t]*[:=][ \t]*)+", "", _unwrap_label_answer(match), flags=re.I
         )
         # A boxed answer on this line is already captured in full above.
         if "\\boxed" not in candidate:
