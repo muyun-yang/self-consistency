@@ -69,13 +69,20 @@ The MATH-500 runner explicitly selects the math extractor/voter; the generic
 must also supply `extract_math_answer` and `math_majority_vote` for MATH-500.
 Votes choose a unique largest mathematical-equivalence group and abstain on ties.
 
-| Existing experiment | Model/precision | v4 score |
-|---|---|---:|
-| Single 1 x 2048 | Qwen3-0.6B BF16 | 57/100 |
-| SC 2 x 1024 | Qwen3-0.6B BF16 | 40/100 |
+| Existing experiment | Model/precision | v4 score | v5 score |
+|---|---|---:|---:|
+| Single 1 x 2048 | Qwen3-0.6B BF16 | 57/100 | 57/100 |
+| SC 2 x 1024 | Qwen3-0.6B BF16 | 40/100 | 40/100 |
+| Single 1 x 2048 | Qwen3-14B BF16 | 36/100 | 44/100 |
+| SC 2 x 1024 | Qwen3-14B BF16 | 27/100 | 26/100 |
+
+v5 (`math500-v5-wrapped-labels`) is the current scorer. It leaves every 0.6B
+grade unchanged (`tests/test_wrapped_final_answer_labels.py`).
 
 CSV files include raw model responses. Latest v4 CSVs end in `7e9a009c.csv`
 (Single) and `b76c079e.csv` (SC), in `results/baselines/single_sc/benchmark/`.
+The 14B runs are in `results/baselines/single_sc/qwen3_14b/`; their v5 rescores
+end in `41f3e6a7.csv` (Single) and `2294a99c.csv` (SC).
 Offline rescoring does not generate model responses:
 
 ```bash
@@ -85,8 +92,11 @@ python -m src.experiments.rescore_math500 PATH_TO_SINGLE.csv PATH_TO_SC.csv
 - [Personal SC report](results/reports/SELF_CONSISTENCY_REPORT.md)
 - [SC/BF alignment handoff](results/reports/SC_BF_ALIGNMENT_HANDOFF.md)
 - [14B BF16 planning guide](results/reports/SELF_CONSISTENCY_QWEN3_14B_RUN_GUIDE.md)
+- [Qwen3-14B Single/SC results](results/reports/SELF_CONSISTENCY_QWEN3_14B_RESULTS.md)
 - [Team contribution workflow](CONTRIBUTING.md)
 
-**14B status:** no completed Qwen3-14B experiment is included. The existing backend
-loads BF16. A possible L4 / 14B 4-bit experiment still needs quantized-loading code
-and its own recorded configuration; these commands do not enable quantization.
+**14B status:** Single and SC were run with the planning guide's commands at commit
+`1f4e87d` (BF16, one H200, 2026-11-08). At a 2048-token total cap most 14B samples
+are truncated, so these scores mainly measure truncation. A possible L4 / 14B 4-bit
+experiment still needs quantized-loading code and its own recorded configuration;
+these commands do not enable quantization.

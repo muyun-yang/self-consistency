@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "config": {
+    "model_name": "Qwen/Qwen3-14B",
+    "num_problems": 3,
+    "start_index": 0,
+    "num_samples": 2,
+    "max_new_tokens": 1024,
+    "thinking": true,
+    "seed": 42,
+    "output_dir": "results/baselines/single_sc/qwen3_14b/debug_n2_t1024"
+  },
+  "seed_policy": "per_problem_v1",
+  "evaluation_version": "math500-v4-coordinate-spans",
+  "code_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backends/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backends/transformers_backend.py": "0365d6f8f686ef0ac57629a79ab2f12779cc0bcd77067031229a00e56d921937",
+    "evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/answer_utils.py": "0ac6ab26840ccb79b441dc10c491c2988a7ac8ccbcbdc57ddd1417126b2f2c5a",
+    "evaluation/math500.py": "16c752fd0a7f8e9b3d3034c395d105234503a1af4987e1e6f0e2751fc29e3e88",
+    "evaluation/normalization.py": "ea05f9ff3e9afea58ca3afa2eeb14971b7bbf5a9a13d3c79af61ebd415896242",
+    "experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/checkpointing.py": "9f1cf76bf30a19dceee2d2743cd2d94c42ac220838e4ad39aa1c39e3b7408386",
+    "experiments/rescore_math500.py": "43303ebb29e9476c2f7183b0bbeb0358447f0ec51f1bf0aa1fc3686175de98de",
+    "experiments/run_math500.py": "fa960413394f3ce6056b1c86388fe6a07cd9a28f13e9bd964a2b99a6cd511e96",
+    "methods/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "methods/self_consistency.py": "25b488db9d614bc0df0abfb15a11d1b53cf8e1b8ce0354b6bd6fcbcada012bbf",
+    "methods/state.py": "acbef3e9f23dbb561b3f3426291dcb4eafa3c840deb67d1547c7547d517c7177"
+  },
+  "dataset": {
+    "name": "HuggingFaceH4/MATH-500",
+    "split": "test",
+    "fingerprint": "c18d6a7411358fcc",
+    "unique_ids": [
+      "test/precalculus/807.json",
+      "test/intermediate_algebra/1994.json",
+      "test/algebra/2584.json"
+    ]
+  },
+  "package_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "math-verify": "0.9.0"
+  },
+  "model_revision": null
+}
