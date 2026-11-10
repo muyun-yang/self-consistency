@@ -8,6 +8,36 @@ a Git submodule at `self_consistency/`. Other method owners maintain separate re
 Run all commands below from this repository root (or from
 `CACTest/self_consistency/` when cloned through the parent repository).
 
+## Branch action for the team controller
+
+In addition to the SC baseline, this repository provides a one-step Branch action
+in Chen's shared state/outcome format:
+
+```python
+from src.methods.controller_branch import branch_action
+
+outcome = branch_action(
+    state, backend, action_budget=512, num_branches=2, seed=43,
+)
+```
+
+The action consumes exact `prompt_ids` and `prefix_ids`, charges every branch,
+and returns `done`, `final_answer`, token accounting and per-branch `traces`.
+It does not read gold, run a finisher, train the controller or schedule K rollouts.
+Chen's wrapper owns selecting the next trajectory and updating the shared state.
+The total step budget is divided across branches (512 means at most 256 each).
+
+See [Branch interface and field semantics](docs/BRANCH_CONTROLLER_INTERFACE.md).
+The existing HF backend is supported; a vLLM engine requires a compatible backend
+adapter. `status`/`finish_reason` enums and trace fields are documented for integration.
+
+```bash
+python -m unittest tests.test_controller_branch -v
+```
+
+The new tests have not been executed by the assistant; no 14B Branch results are
+claimed. Publishing this interface does not change the archived baseline results.
+
 ## Setup
 
 Use Linux/WSL with Python 3.10+; checkpoint locking uses `fcntl`.
@@ -60,7 +90,8 @@ python -m src.experiments.run_math500 --resume PATH_TO_RUN.csv
 
 Do not use rescored historical CSVs as inference checkpoints. This subset preserves
 the existing shared backend and its `ReasoningState` dependency, including backend
-helpers for other actions; it does not claim to deliver the BF/controller methods.
+helpers for other actions. The Branch interface is included; BF/controller methods
+remain owned by their respective method repositories.
 
 ## Evaluation and archived results
 
