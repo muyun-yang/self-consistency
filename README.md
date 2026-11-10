@@ -38,6 +38,33 @@ python -m unittest tests.test_controller_branch -v
 The new tests have not been executed by the assistant; no 14B Branch results are
 claimed. Publishing this interface does not change the archived baseline results.
 
+### Standalone Branch step experiment
+
+The callable interface also has a standalone JSONL runner. Prepare real shared
+states with Chen's exact token fields before running; this does not generate states.
+
+```bash
+python -m src.experiments.run_branch_experiment \
+  --states shared/chen_states.jsonl \
+  --output results/branch_step/smoke/outcomes.jsonl \
+  --model-name Qwen/Qwen3-14B --max-states 1 \
+  --action-budget 512 --num-branches 2 --rollout-seeds 43 44
+```
+
+Remove `--max-states 1` to process all supplied states. Optional `--evaluate`
+requires gold_answer in the input and scores only terminal outcomes offline;
+ongoing outcomes retain correct=null. The runner loads the HF model once and
+saves outcomes, traces, cost accounting, a manifest and a step-summary.
+
+**SC baseline, Branch single-step validation and full controller rollout are
+different experiments.** This command has no finisher, does not select subsequent
+actions and does not report full-problem accuracy. See the
+[experiment distinction and run guide](docs/BRANCH_EXPERIMENT_GUIDE.md).
+
+```bash
+python -m unittest tests.test_controller_branch tests.test_branch_experiment -v
+```
+
 ## Setup
 
 Use Linux/WSL with Python 3.10+; checkpoint locking uses `fcntl`.

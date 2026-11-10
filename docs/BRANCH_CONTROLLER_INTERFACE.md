@@ -99,3 +99,9 @@ python -m unittest tests.test_controller_branch -v
 ```
 
 本接口随独立 SC 仓库发布；CACTest 固定引用某个提交，更新后需同步其子模块指针。
+
+## 独立单步运行
+
+现在可以使用 `python -m src.experiments.run_branch_experiment` 从 Chen 的 state JSONL
+独立运行 K=2 单步实验。它不自动收尾，不等同于 controller 完整解题。
+详见 [实验入口区分与运行指南](BRANCH_EXPERIMENT_GUIDE.md)。
