@@ -39,6 +39,8 @@ class ModelBackendTests(unittest.TestCase):
             with self.subTest(pad_id=pad_id):
                 backend = self.make_backend([8, 9], pad_id)
                 result = backend.generate_samples("2+2?", num_samples=2, max_new_tokens=4)
+                self.assertNotIn('min_new_tokens', backend.model.generate.call_args.kwargs)
+                self.assertNotIn('min_length', backend.model.generate.call_args.kwargs)
                 self.assertEqual(result['generated_tokens'], [2, 4])
                 self.assertEqual(result['finish_reasons'], ['eos', 'length'])
                 self.assertEqual(result['truncated'], [False, True])

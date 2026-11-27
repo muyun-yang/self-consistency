@@ -10,42 +10,42 @@ Run all commands below from this repository root (or from
 
 ## Branch action for the team controller
 
-In addition to the SC baseline, this repository provides a one-step Branch action
-in Chen's shared state/outcome format:
+The current Branch action performs **natural branching -> same-base-model branch
+selection -> injected common-policy completion**. It returns the common policy's
+final result and aggregates every stage's charged tokens.
 
 ```python
-from src.methods.controller_branch import branch_action
+from src.methods.controller_branch import run_action
 
-outcome = branch_action(
-    state, backend, action_budget=512, num_branches=2, seed=43,
+outcome = run_action(
+    backend, state, action="branch",
+    protocol={"delta": 512, "num_branches": 2,
+              "selector_budget": 256, "selector_max_new_tokens": 32},
+    shared_policy=chen_shared_policy,
+    seed=43,
 )
 ```
 
-The action consumes exact `prompt_ids` and `prefix_ids`, charges every branch,
-and returns `done`, `final_answer`, token accounting and per-branch `traces`.
-It does not read gold, run a finisher, train the controller or schedule K rollouts.
-Chen's unified wrapper owns completion after the chosen action; the current project uses one controller decision per rollout.
-The total step budget is divided across branches (512 means at most 256 each).
+Chen supplies `chen_shared_policy(state, backend, *, max_new_tokens, seed)` and
+binds the team's common prompt. This action already calls it: do not apply a
+second common completion outside the action. The SAME loaded backend is passed
+through branches, the selector and the common policy.
 
-See [Branch interface and field semantics](docs/BRANCH_CONTROLLER_INTERFACE.md).
-The existing HF backend is supported; a vLLM engine requires a compatible backend
-adapter. `status`/`finish_reason` enums and trace fields are documented for integration.
+`delta` caps branch+selector generated/inserted tokens, never forces that many
+tokens. Native EOS may end each branch early; all unused budget passes to the
+common policy. The selected exact original prefix is forwarded, not selector
+text. Gold is never used for selection.
 
-```bash
-python -m unittest tests.test_controller_branch -v
-```
-
-The backend and Branch tests have been run with simulated generation. A real
-Qwen3-14B BF16 smoke on one A100 completed two single-step outcomes; neither
-completed an answer. This validates the interface and accounting, not accuracy.
-Archived baseline results are unchanged.
-
-**Chen's code handoff:** [callable interface, integration responsibilities and validation](docs/CHEN_BRANCH_HANDOFF.md).
-A standalone GPU experiment is optional and is not required to integrate this action.
+**Integration contract and callback result fields:** [Chen Branch handoff](docs/CHEN_BRANCH_HANDOFF.md).
+Missing `shared_policy` is an error; the old vote-only diagnostic is explicitly
+named `branch_step_action`. SC baseline voting is unchanged.
+The new pipeline is tested with simulated generation, not a new GPU experiment.
+The archived A100 smoke covers the historical step API only.
 
 ### Standalone Branch step experiment
 
-The callable interface also has a standalone JSONL runner. Prepare real shared
+This historical vote-only step diagnostic has a standalone JSONL runner. It does
+not run the new selector/common-policy pipeline. Prepare real shared
 states with Chen's exact token fields before running; this does not generate states.
 
 ```bash

@@ -1,3 +1,6 @@
+> 当前完整 action 已改为“自然分叉 → 基模选支 → 共同策略”，见 [Chen 交付说明](CHEN_BRANCH_HANDOFF.md)。
+> 本页及 run_branch_experiment 仅为历史投票单步诊断，调用 branch_step_action；不要据此集成新版 action。
+
 # SC、Branch 单步实验与 controller 实验的区别
 
 ## 三种入口不能混淆

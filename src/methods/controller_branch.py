@@ -1,4 +1,4 @@
-"""One Branch step in Chen's state/outcome format, without controller logic."""
+"""Chen-format Branch rollout, plus the explicitly named historical step API."""
 
 from src.methods.action_utils import validate_seed
 from src.methods.branch import run_branch
@@ -56,7 +56,7 @@ def _internal_state(state, backend, *, seed, temperature, top_p, top_k):
     )
 
 
-def branch_action(
+def branch_step_action(
     state, backend, *, action_budget, seed=43, num_branches=2,
     temperature=0.7, top_p=0.9, top_k=20,
 ):
@@ -121,3 +121,40 @@ def branch_action(
         latency_sec=result["latency"], selected_branch_index=result["selected_branch_index"],
     )
     return outcome
+
+
+def branch_action(state, backend, *, shared_policy, action_budget, seed=43,
+                  num_branches=2, selector_budget=256, selector_max_new_tokens=32,
+                  min_shared_policy_tokens=1, temperature=0.6, top_p=0.95, top_k=20):
+    """Natural branches -> same-model selection -> injected common completion.
+
+    This public action returns the shared policy's final outcome with aggregate
+    accounting. Use branch_step_action explicitly for the historical vote-only
+    diagnostic. No shared-policy prompt is implemented here.
+    """
+    from src.methods.branch_rollout import run_branch_rollout
+    return run_branch_rollout(
+        state, backend, shared_policy=shared_policy, action_budget=action_budget,
+        seed=seed, num_branches=num_branches, selector_budget=selector_budget,
+        selector_max_new_tokens=selector_max_new_tokens,
+        min_shared_policy_tokens=min_shared_policy_tokens,
+        temperature=temperature, top_p=top_p, top_k=top_k,
+    )
+
+
+def run_action(backend, state, *, action="branch", protocol, shared_policy, seed=43):
+    """Team-style adapter; Chen supplies/binds the common prompt in shared_policy."""
+    from collections.abc import Mapping
+    if action != "branch":
+        raise ValueError("This module implements only the branch action")
+    if not isinstance(protocol, Mapping) or "delta" not in protocol:
+        raise ValueError("protocol must provide delta (total native-stage budget)")
+    return branch_action(
+        state, backend, shared_policy=shared_policy, action_budget=protocol["delta"], seed=seed,
+        num_branches=protocol.get("num_branches", 2),
+        selector_budget=protocol.get("selector_budget", 256),
+        selector_max_new_tokens=protocol.get("selector_max_new_tokens", 32),
+        min_shared_policy_tokens=protocol.get("min_shared_policy_tokens", 1),
+        temperature=protocol.get("temperature", 0.6), top_p=protocol.get("top_p", 0.95),
+        top_k=protocol.get("top_k", 20),
+    )

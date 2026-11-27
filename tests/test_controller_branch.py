@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock
 
-from src.methods.controller_branch import branch_action
+from src.methods.controller_branch import branch_step_action as branch_action
 
 
 def make_state():

@@ -13,7 +13,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from src.evaluation.math500 import EVALUATION_VERSION, math_answers_equivalent
-from src.methods.controller_branch import _internal_state, branch_action
+from src.methods.controller_branch import _internal_state, branch_step_action as branch_action
 
 
 STATE_FIELDS = (
