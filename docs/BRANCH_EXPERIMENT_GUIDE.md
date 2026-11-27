@@ -84,4 +84,10 @@ summary.complete=true 表示这次单步采集全部完成，不表示每道题 
 python -m unittest tests.test_controller_branch tests.test_branch_experiment -v
 ```
 
-上述测试使用模拟后端，不加载实际模型。助手只做静态检查，不运行测试或 GPU 实验。
+上述测试使用模拟后端，不加载实际模型。相关 CPU 测试已通过，并已完成一次真实 A100/Qwen3-14B 单步 smoke；证据见 results/branch_step/cloudlab_smoke_20261127/。
+
+## 固定版本及独立标签
+
+`--revision 40c069824f4251a91eefaf281ebe4c544efd3e18` 固定模型和 tokenizer。
+评分可用 `--evaluate --labels labels.jsonl`，按 state_id 读取独立 gold_answer；gold 不进入动作。
+代码交付不要求 Chen 运行本脚本，直接调用 branch_action 即可。详见 [Chen 交付说明](CHEN_BRANCH_HANDOFF.md)。

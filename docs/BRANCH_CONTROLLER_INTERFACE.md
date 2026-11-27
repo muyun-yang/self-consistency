@@ -1,4 +1,4 @@
-# Branch：Chen 的多轮 controller 接口
+# Branch：Chen 的单次动作接口
 
 当前入口为 `src.methods.controller_branch.branch_action`。这是按 2026-11-10
 提供的截图字段实现的适配；不训练 controller，不负责 K=2 调度，不调用共同收尾。
@@ -14,8 +14,8 @@ outcome = branch_action(
     action_budget=512,     # 例子：整个动作最多 512，不是每条分支 512
     num_branches=2,
     seed=43,
-    temperature=0.7,
-    top_p=0.9,
+    temperature=0.6,
+    top_p=0.95,
     top_k=20,
 )
 ```
@@ -69,7 +69,7 @@ EOS 计入、batch padding 排除，所有分支的消耗相加。当前动作�
 
 latency_sec 为本次生成耗时，不给并行分支伪造逐分支耗时。
 
-## done 与下一轮
+## done 与统一收尾
 
 - 唯一数学等价投票胜出、产生有效答案：done=True，finish_reason=answer_found。
 - 全局预算耗尽而无答案：done=True，final_answer=None，finish_reason=budget_exhausted。
@@ -91,7 +91,7 @@ K=2 由调用方用两个不同 seed 从同一个原 state 调用两次，不把
 
 ## 检查状态
 
-新增模拟后端测试在 tests/test_controller_branch.py。助手未运行测试或模型。
+模拟后端测试在 tests/test_controller_branch.py；后端和独立入口测试也已执行。真实 Qwen3-14B 单 state/K=2 单步验证已通过，见 [交付说明](CHEN_BRANCH_HANDOFF.md)。
 实验执行者可运行：
 
 ```bash
@@ -105,3 +105,11 @@ python -m unittest tests.test_controller_branch -v
 现在可以使用 `python -m src.experiments.run_branch_experiment` 从 Chen 的 state JSONL
 独立运行 K=2 单步实验。它不自动收尾，不等同于 controller 完整解题。
 详见 [实验入口区分与运行指南](BRANCH_EXPERIMENT_GUIDE.md)。
+
+## 当前 controller 设置
+
+2026-11-14 期中 PPT 描述的是一次 controller 选择动作、随后完成到最终答案；多轮选择是可选扩展。上面的下一轮说明只是 traces 的可复用方式，不要求 Chen 实现多轮 controller。
+
+本模块不内置 finisher。若集成接口要求 action 自身返回最终完成的 outcome，则调用方仍需在本接口之后接共同收尾；仅本函数并不满足“每次调用必定返回最终答案”的合同。
+
+HF 后端已支持 revision 参数；正式共享 states 应显式固定模型和 tokenizer 的完整 commit。generation_signature 包含软件/生成配置，因此变更环境时不能默默删掉 state 的身份字段绕过检查。

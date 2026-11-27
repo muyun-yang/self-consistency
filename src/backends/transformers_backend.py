@@ -10,18 +10,21 @@ from src.methods.state import ReasoningState
 
 
 class TransformersBackend:
-    def __init__(self, model_name="Qwen/Qwen3-0.6B", enable_thinking=True):
+    def __init__(self, model_name="Qwen/Qwen3-0.6B", enable_thinking=True, revision=None):
         self.model_name = model_name
         self.enable_thinking = enable_thinking
+        self.requested_revision = revision
 
         print(f"Loading model: {model_name}")
 
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        revision_args = {"revision": revision} if revision is not None else {}
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, **revision_args)
 
         self.model = AutoModelForCausalLM.from_pretrained(
             model_name,
             dtype=torch.bfloat16,
             device_map="auto",
+            **revision_args,
         )
         self.model.eval()
 
@@ -213,7 +216,16 @@ Problem:
         return self._tokenizer_fingerprint
 
     def model_revision(self):
-        return getattr(getattr(self.model, "config", None), "_commit_hash", None)
+        resolved = getattr(getattr(self.model, "config", None), "_commit_hash", None)
+        if resolved:
+            return resolved
+        # Some Transformers versions omit _commit_hash. Only an immutable
+        # commit explicitly passed to both from_pretrained calls is a fallback.
+        requested = getattr(self, "requested_revision", None)
+        if (isinstance(requested, str) and len(requested) == 40
+                and all(c in "0123456789abcdefABCDEF" for c in requested)):
+            return requested
+        return None
 
     def generation_signature(self):
         config = self.model.generation_config

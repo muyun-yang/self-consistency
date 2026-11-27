@@ -23,7 +23,7 @@ STATE_FIELDS = (
 )
 
 
-def load_states(path, *, model_name, limit=None, evaluate=False):
+def load_states(path, *, model_name, limit=None, evaluate=False, labels_path=None):
     """Validate input before loading a model; keep grading data separate."""
     source = Path(path).read_bytes()
     states, labels, seen = [], {}, set()
@@ -59,7 +59,7 @@ def load_states(path, *, model_name, limit=None, evaluate=False):
             raise ValueError(f"Line {line_number}: question must be a string")
         if "enable_thinking" in state and state["enable_thinking"] is not True:
             raise ValueError("This experiment entry point requires thinking-mode shared states")
-        if evaluate:
+        if evaluate and labels_path is None:
             gold = record.get("gold_answer")
             if not isinstance(gold, (str, int, float)) or isinstance(gold, bool):
                 raise ValueError(f"Line {line_number}: --evaluate requires a scalar gold_answer")
@@ -69,7 +69,21 @@ def load_states(path, *, model_name, limit=None, evaluate=False):
         raise ValueError("Shared-state file is empty")
     if limit is not None:
         states = states[:limit]
-        labels = {s["state_id"]: labels[s["state_id"]] for s in states} if evaluate else {}
+    if evaluate and labels_path is not None:
+        if Path(labels_path).resolve() == Path(path).resolve():
+            raise ValueError("--labels must be separate from --states")
+        for line in Path(labels_path).read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            sid, gold = record.get("state_id"), record.get("gold_answer")
+            if (not isinstance(sid, str) or not sid or sid in labels
+                    or not isinstance(gold, (str, int, float)) or isinstance(gold, bool)):
+                raise ValueError("Invalid/duplicate state_id or gold_answer in labels file")
+            labels[sid] = str(gold).strip()
+        if any(s["state_id"] not in labels for s in states):
+            raise ValueError("Labels missing selected state_id(s)")
+    labels = {s["state_id"]: labels[s["state_id"]] for s in states} if evaluate else {}
     return states, labels, hashlib.sha256(source).hexdigest()
 
 
@@ -121,6 +135,8 @@ def main(argv=None, *, backend_factory=None):
     parser.add_argument("--states", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model-name", default="Qwen/Qwen3-14B")
+    parser.add_argument("--revision", help="Pinned model/tokenizer commit used by the shared builder")
+    parser.add_argument("--labels", type=Path, help="Separate labels.jsonl; used only with --evaluate")
     parser.add_argument("--action-budget", type=int, default=512)
     parser.add_argument("--num-branches", type=int, default=2)
     parser.add_argument("--rollout-seeds", type=int, nargs=2, default=[43, 44])
@@ -130,6 +146,8 @@ def main(argv=None, *, backend_factory=None):
     parser.add_argument("--max-states", type=int)
     parser.add_argument("--evaluate", action="store_true")
     args = parser.parse_args(argv)
+    if args.labels is not None and not args.evaluate:
+        parser.error("--labels requires --evaluate")
     if args.action_budget < args.num_branches or args.num_branches < 2:
         parser.error("Require action-budget >= num-branches >= 2")
     if len(set(args.rollout_seeds)) != 2 or any(not 0 <= s < 2**32 for s in args.rollout_seeds):
@@ -142,6 +160,7 @@ def main(argv=None, *, backend_factory=None):
     try:
         states, labels, source_hash = load_states(
             args.states, model_name=args.model_name, limit=args.max_states, evaluate=args.evaluate,
+            labels_path=args.labels,
         )
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
@@ -153,7 +172,8 @@ def main(argv=None, *, backend_factory=None):
     if args.evaluate:
         paths["graded"] = args.output.with_suffix(".graded.jsonl")
     resolved = [p.resolve() for p in paths.values()]
-    if len(set(resolved)) != len(resolved) or args.states.resolve() in resolved:
+    if (len(set(resolved)) != len(resolved) or args.states.resolve() in resolved
+            or args.labels is not None and args.labels.resolve() in resolved):
         parser.error("Output paths must be distinct and must not replace the shared states")
     if any(p.exists() for p in paths.values()):
         parser.error("Output exists; choose a new output name (no overwrite or automatic resume)")
@@ -164,7 +184,8 @@ def main(argv=None, *, backend_factory=None):
         if backend_factory is None:
             from src.backends.transformers_backend import TransformersBackend
             backend_factory = TransformersBackend
-        backend = backend_factory(model_name=args.model_name, enable_thinking=True)
+        revision_args = {"revision": args.revision} if args.revision is not None else {}
+        backend = backend_factory(model_name=args.model_name, enable_thinking=True, **revision_args)
         # Check every state's optional identity metadata before any costly rollout.
         for state in states:
             _internal_state(state, backend, seed=args.rollout_seeds[0],
@@ -181,6 +202,8 @@ def main(argv=None, *, backend_factory=None):
                 packages[name] = None
         write_jsonl(handles["manifest"], {
             "experiment": "branch_single_step_k2", "source_states_sha256": source_hash,
+            "source_labels_sha256": (hashlib.sha256(args.labels.read_bytes()).hexdigest()
+                                     if args.labels is not None else None),
             "evaluation_version": EVALUATION_VERSION,
             "config": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
             "package_versions": packages, "model_revision": backend.model_revision(),

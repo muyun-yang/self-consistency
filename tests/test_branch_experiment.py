@@ -11,6 +11,26 @@ from tests.test_controller_branch import make_backend, make_state
 
 
 class BranchExperimentTests(TestCase):
+    def test_separate_labels_and_revision_are_forwarded_without_gold(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = make_state()
+            state.pop("gold_answer")
+            source, labels, output = root / "states.jsonl", root / "labels.jsonl", root / "out.jsonl"
+            source.write_text(json.dumps(state) + "\n")
+            labels.write_text(json.dumps({"state_id": state["state_id"], "gold_answer": "0.5"}) + "\n")
+            original_labels = labels.read_bytes()
+            factory = Mock(return_value=make_backend())
+            main(["--states", str(source), "--labels", str(labels), "--output", str(output),
+                  "--model-name", "test-model", "--revision", "pinned-commit",
+                  "--action-budget", "8", "--evaluate"], backend_factory=factory)
+            factory.assert_called_once_with(model_name="test-model", enable_thinking=True,
+                                            revision="pinned-commit")
+            self.assertEqual(labels.read_bytes(), original_labels)
+            states, golds, _ = load_states(source, model_name="test-model", evaluate=True, labels_path=labels)
+            self.assertNotIn("gold_answer", states[0])
+            self.assertEqual(golds[state["state_id"]], "0.5")
+
     def test_k2_outputs_costs_and_gold_free_action_input(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

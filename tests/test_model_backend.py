@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import torch
 from transformers import BatchEncoding
@@ -56,6 +56,26 @@ class ModelBackendTests(unittest.TestCase):
         backend.tokenizer.batch_decode.side_effect = [["4"], ["4"]]
         result = backend.generate_samples("2+2?", temperature=0.5, top_p=0.85, top_k=10)
         self.assertEqual(result['sampling'], {'temperature': 0.5, 'top_p': 0.85, 'top_k': 10})
+
+    def test_explicit_revision_is_passed_to_model_and_tokenizer(self):
+        pin = "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        with patch("src.backends.transformers_backend.AutoTokenizer.from_pretrained") as tokenizer, \
+             patch("src.backends.transformers_backend.AutoModelForCausalLM.from_pretrained") as model:
+            TransformersBackend(model_name="test-model", revision=pin)
+        tokenizer.assert_called_once_with("test-model", revision=pin)
+        self.assertEqual(model.call_args.kwargs["revision"], pin)
+
+    def test_revision_fallback_only_trusts_immutable_pins(self):
+        backend = TransformersBackend.__new__(TransformersBackend)
+        backend.model = SimpleNamespace(config=SimpleNamespace(_commit_hash=None))
+        pin = "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        backend.requested_revision = pin
+        self.assertEqual(backend.model_revision(), pin)
+        for ref in (None, "main", "v1", "not-a-commit"):
+            backend.requested_revision = ref
+            self.assertIsNone(backend.model_revision())
+        backend.model.config._commit_hash = "resolved-commit"
+        self.assertEqual(backend.model_revision(), "resolved-commit")
 
     def test_invalid_budget(self):
         backend = self.make_backend(9, 0)

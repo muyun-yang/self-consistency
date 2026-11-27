@@ -24,7 +24,7 @@ outcome = branch_action(
 The action consumes exact `prompt_ids` and `prefix_ids`, charges every branch,
 and returns `done`, `final_answer`, token accounting and per-branch `traces`.
 It does not read gold, run a finisher, train the controller or schedule K rollouts.
-Chen's wrapper owns selecting the next trajectory and updating the shared state.
+Chen's unified wrapper owns completion after the chosen action; the current project uses one controller decision per rollout.
 The total step budget is divided across branches (512 means at most 256 each).
 
 See [Branch interface and field semantics](docs/BRANCH_CONTROLLER_INTERFACE.md).
@@ -35,8 +35,13 @@ adapter. `status`/`finish_reason` enums and trace fields are documented for inte
 python -m unittest tests.test_controller_branch -v
 ```
 
-The new tests have not been executed by the assistant; no 14B Branch results are
-claimed. Publishing this interface does not change the archived baseline results.
+The backend and Branch tests have been run with simulated generation. A real
+Qwen3-14B BF16 smoke on one A100 completed two single-step outcomes; neither
+completed an answer. This validates the interface and accounting, not accuracy.
+Archived baseline results are unchanged.
+
+**Chen's code handoff:** [callable interface, integration responsibilities and validation](docs/CHEN_BRANCH_HANDOFF.md).
+A standalone GPU experiment is optional and is not required to integrate this action.
 
 ### Standalone Branch step experiment
 
@@ -47,12 +52,13 @@ states with Chen's exact token fields before running; this does not generate sta
 python -m src.experiments.run_branch_experiment \
   --states shared/chen_states.jsonl \
   --output results/branch_step/smoke/outcomes.jsonl \
-  --model-name Qwen/Qwen3-14B --max-states 1 \
+  --model-name Qwen/Qwen3-14B \
+  --revision 40c069824f4251a91eefaf281ebe4c544efd3e18 --max-states 1 \
   --action-budget 512 --num-branches 2 --rollout-seeds 43 44
 ```
 
 Remove `--max-states 1` to process all supplied states. Optional `--evaluate`
-requires gold_answer in the input and scores only terminal outcomes offline;
+accepts inline gold_answer or a separate `--labels labels.jsonl` file and scores only terminal outcomes offline;
 ongoing outcomes retain correct=null. The runner loads the HF model once and
 saves outcomes, traces, cost accounting, a manifest and a step-summary.
 
