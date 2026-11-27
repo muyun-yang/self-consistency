@@ -36,6 +36,11 @@ tokens. Native EOS may end each branch early; all unused budget passes to the
 common policy. The selected exact original prefix is forwarded, not selector
 text. Gold is never used for selection.
 
+Public outcomes contain the final answer, status, costs and brief phase summaries.
+Reasoning text, token IDs, intermediate states, nested policy traces and callback
+`final_text`/extra fields are not returned. Full prefixes remain internal for
+selection and common-policy continuation; they are not automatically saved.
+
 **Integration contract and callback result fields:** [Chen Branch handoff](docs/CHEN_BRANCH_HANDOFF.md).
 Missing `shared_policy` is an error; the old vote-only diagnostic is explicitly
 named `branch_step_action`. SC baseline voting is unchanged.

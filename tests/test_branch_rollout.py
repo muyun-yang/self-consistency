@@ -4,6 +4,7 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 
 from src.methods.controller_branch import branch_action, run_action
+from src.methods.branch_rollout import build_selector_prompt
 from tests.test_controller_branch import make_backend, make_state
 
 
@@ -62,9 +63,8 @@ class BranchRolloutTests(TestCase):
         self.assertEqual(policy.call_args.kwargs['seed'],45)
         selector=out['traces'][2]
         self.assertEqual(selector['phase'],'selector')
-        self.assertEqual(selector['delta_inserted_tokens'],len(selector['inserted_ids']))
-        self.assertEqual(sum(len(p['token_ids']) for p in selector['prompt_parts'] if p['kind']=='control'),selector['delta_inserted_tokens'])
-        self.assertEqual(passed['spent_tokens'],512+5+1+len(selector['inserted_ids']))
+        self.assertGreater(selector['delta_inserted_tokens'],0)
+        self.assertEqual(passed['spent_tokens'],512+5+1+selector['delta_inserted_tokens'])
         self.assertEqual(out['delta_charged_tokens'],out['action_stage_charged_tokens']+3)
         self.assertEqual(out['delta_charged_tokens'],sum(t['delta_charged_tokens'] for t in out['traces']))
         self.assertEqual(out['total_charged_tokens'],512+out['delta_charged_tokens'])
@@ -116,8 +116,8 @@ class BranchRolloutTests(TestCase):
             return result
         out=branch_action(state,backend_for_selection(),shared_policy=mutate,action_budget=512)
         self.assertEqual(state,original)
-        self.assertNotIn(999,out['traces'][-1]['state']['prefix_ids'])
-        self.assertGreater(out['traces'][-1]['state']['spent_tokens'],512)
+        self.assertEqual(out['total_charged_tokens'],512+out['delta_charged_tokens'])
+        self.assertNotIn('state',out['traces'][-1])
 
     def test_exhausted_budget_never_generates_or_calls_policy(self):
         state=state_for_rollout();state['spent_tokens']=4096
@@ -144,6 +144,44 @@ class BranchRolloutTests(TestCase):
             return result
         with self.assertRaisesRegex(ValueError,'exceeds remaining budget'):
             branch_action(state_for_rollout(),backend_for_selection(),shared_policy=overflow,action_budget=512)
+
+    def test_public_outcome_excludes_reasoning_and_arbitrary_callback_fields(self):
+        import json
+        marker='PRIVATE_REASONING_MARKER'
+        backend=backend_for_selection(marker)
+        policy=Mock()
+        def verbose(handoff,base,**kwargs):
+            final=final_policy(handoff,base,**kwargs)
+            final.update(final_text=marker,raw_response=marker,
+                         generated_ids=[123456789],state=handoff,
+                         extra={'nested':{'reasoning':marker}},
+                         traces=[{'phase':'finisher','raw_response':marker,
+                                  'generated_ids':[123456789],'state':handoff}])
+            return final
+        policy.side_effect=verbose
+        out=branch_action(state_for_rollout(),backend,shared_policy=policy,action_budget=512)
+        self.assertEqual(out['final_answer'],'policy final answer')
+        self.assertNotIn(marker,json.dumps(out))
+        self.assertNotIn('123456789',json.dumps(out))
+        allowed={'phase','branch_index','finish_reason','has_thinking_end',
+                 'max_new_tokens','seed','selected_branch_index','status','done',
+                 'delta_generated_tokens','delta_inserted_tokens','delta_charged_tokens'}
+        for trace in out['traces']:
+            self.assertLessEqual(set(trace),allowed)
+        for field in ('final_text','raw_response','generated_ids','state','extra'):
+            self.assertNotIn(field,out)
+        # The selected fallback context is still provided internally.
+        self.assertEqual(policy.call_args.args[0]['prefix_ids'],[3,4])
+        self.assertEqual(out['delta_charged_tokens'],sum(t['delta_charged_tokens'] for t in out['traces']))
+
+    def test_selector_prompt_still_accounts_for_inserted_controls_internally(self):
+        from src.methods.controller_branch import _internal_state
+        backend=backend_for_selection()
+        source=_internal_state(state_for_rollout(),backend,seed=43,temperature=0.6,top_p=0.95,top_k=20)
+        prompt=build_selector_prompt(source,backend,[[5,9],[6,7,9]])
+        self.assertEqual(len(prompt['inserted_ids']),sum(
+            len(part['token_ids']) for part in prompt['parts'] if part['kind']=='control'))
+        self.assertEqual(prompt['input_ids'],[t for part in prompt['parts'] for t in part['token_ids']])
 
     def test_shared_policy_is_required(self):
         with self.assertRaises(TypeError):

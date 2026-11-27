@@ -11,7 +11,7 @@ run_action(backend, state, action="branch", protocol={"delta":512,...}, shared_p
 直接函数为branch_action(state, backend, shared_policy=..., action_budget=512, ...)。
 
 输出保留共同策略的status/done/final_answer/finish_reason，delta合并整个动作的分支、选择和共同策略成本，total另包含历史spent一次。
-traces分phase=branch/selector/shared_policy；公开state_id仍为原始state。
+traces分phase=branch/selector/shared_policy，只保留阶段、编号、结束标记和成本摘要，不返回推理正文、token IDs、prompt、中间state或嵌套共同策略traces。final_text及任意额外回调字段不透传；公开state_id仍为原始state。
 分支和共同策略均使用上限，不强制填满；选择器无效时回退原前缀，所有已发生成本仍保留。
 
 旧版投票单步显式为branch_step_action，只有诊断CLI run_branch_experiment继续使用它。历史GPU smoke不是新流程的GPU验证。

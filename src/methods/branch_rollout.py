@@ -32,7 +32,7 @@ def build_selector_prompt(source, backend, candidates):
     to the shared policy remains the original exact token IDs, never reencoded.
     Control components are encoded separately so their inserted cost is exact.
     Original context and candidate text are reused prefill, not newly generated
-    or inserted control tokens. All selector input IDs are logged for auditing.
+    or inserted control tokens. These prompt details stay inside the action.
     """
     tokenizer = backend.tokenizer
     marker = "__BRANCH_SELECTOR_CONTENT_13b920__"
@@ -112,7 +112,7 @@ def _validate_policy_result(result, handoff):
 def run_branch_rollout(state, backend, *, shared_policy, action_budget, seed=43,
                        num_branches=2, selector_budget=256, selector_max_new_tokens=32,
                        min_shared_policy_tokens=1, temperature=0.6, top_p=0.95, top_k=20):
-    """Return common policy's final result, with whole-call costs and traces.
+    """Return final answer, whole-call costs and content-free phase summaries.
 
     action_budget caps ALL branch+selector generated/inserted tokens. It is a
     ceiling, never a target to fill. The selector has an additional sub-cap.
@@ -160,9 +160,6 @@ def run_branch_rollout(state, backend, *, shared_policy, action_budget, seed=43,
             latency += branches.get("latency", 0.0)
             for i in range(num_branches):
                 traces.append({"phase": "branch", "branch_index": i,
-                    "generated_ids": list(branches["generated_token_ids"][i]),
-                    "prefix_ids": list(branches["response_token_ids"][i]),
-                    "raw_response": branches["raw_responses"][i],
                     "finish_reason": branches["finish_reasons"][i],
                     "has_thinking_end": branches["has_thinking_end"][i],
                     "max_new_tokens": per_branch,
@@ -187,9 +184,6 @@ def run_branch_rollout(state, backend, *, shared_policy, action_budget, seed=43,
             generated += choice["generated_tokens"][0]
             latency += choice.get("latency", 0.0)
             traces.append({"phase": "selector", "seed": (seed + 1) % 2**32,
-                "input_ids": prompt["input_ids"], "prompt_parts": prompt["parts"],
-                "inserted_ids": prompt["inserted_ids"], "generated_ids": choice["generated_token_ids"][0],
-                "raw_response": choice["raw_responses"][0], "selection_text": selection_text,
                 "selected_branch_index": selected, "max_new_tokens": select_cap,
                 "delta_generated_tokens": choice["generated_tokens"][0],
                 "delta_inserted_tokens": inserted, "delta_charged_tokens": inserted + choice["generated_tokens"][0]})
@@ -206,10 +200,15 @@ def run_branch_rollout(state, backend, *, shared_policy, action_budget, seed=43,
     final = shared_policy(deepcopy(handoff), backend,
                           max_new_tokens=handoff["remaining_tokens"], seed=(seed + 2) % 2**32)
     pg, pi, pc = _validate_policy_result(final, expected_handoff)
-    traces.append({"phase": "shared_policy", "state": expected_handoff,
+    traces.append({"phase": "shared_policy", "status": final["status"],
+                   "done": final["done"], "finish_reason": final["finish_reason"],
                    "delta_generated_tokens": pg, "delta_inserted_tokens": pi,
-                   "delta_charged_tokens": pc, "traces": deepcopy(final["traces"])})
-    result = deepcopy(dict(final))
+                   "delta_charged_tokens": pc})
+    # Construct the public contract explicitly. A denylist could leak new
+    # callback fields (or nested traces) containing reasoning on future updates.
+    # Exact prefixes, candidates and selector text remain local to this action.
+    result = {key: final[key] for key in
+              ("status", "done", "final_answer", "finish_reason")}
     # Costs returned by the callback are relative to the handoff. Public costs
     # cover this whole invocation, while total includes historical spent once.
     result.update(state_id=source_id, problem_id=state["problem_id"], action="branch", seed=seed,

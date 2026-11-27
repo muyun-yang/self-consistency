@@ -35,7 +35,7 @@ final_outcome = run_action(
 `protocol.delta` / `action_budget` 是分支加选择器的生成/新增控制 token **总上限**，不是强制写满目标。
 选择器子额度包含新增指令/chat 包装/候选标签控制 tokens 和选择输出；上面的 256/32 是可配置示例，不是固定实验结论。
 先预留选择器控制+最大输出预算及至少1个共同策略 token，再将动作阶段的其余额度分给K支。
-原 prompt/已生成历史及候选内容只是选择器复用 prefill，不再次计为生成/新增控制成本；选择器 traces 分段记录全部实际输入。
+原 prompt/已生成历史及候选内容只是选择器复用 prefill，不再次计为生成/新增控制成本；这些输入仅在动作内部用于选择，不放入公开返回值。
 
 ## 自然 continuation，不强制写满或强制立即作答
 
@@ -78,7 +78,7 @@ def shared_policy(state, backend, *, max_new_tokens, seed):
     "delta_charged_tokens": generated + inserted,
     "total_charged_tokens": state["spent_tokens"] + generated + inserted,
     "traces": [...],
-    # 可附 final_text、latency_sec 等，公开action会保留。
+    # 可附内部诊断字段；公开action仅保留合同指定的最终字段和成本。
 }
 ```
 
@@ -88,9 +88,11 @@ def shared_policy(state, backend, *, max_new_tokens, seed):
 
 ## 公开action最终输出
 
-保留共同策略的status/done/final_answer/finish_reason/final_text等；action="branch"、state_id为原始ID。
+公开返回只保留共同策略的status/done/final_answer/finish_reason，以及本动作生成的身份、成本、预算、阶段与latency_sec元数据；action="branch"、state_id为原始ID。
+采用明确字段白名单，不透传共同策略的final_text、推理正文、原始输出或任意额外字段。final_answer应由共同策略提供已提取的最终答案。
 公开delta合并全部分支、选择器和共同策略；total_charged_tokens=原spent_tokens+公开delta。
-traces按phase=branch/selector/shared_policy保留各阶段及嵌套共同策略trace。额外提供selected_branch_index、action_stage_reason、action_stage_*成本、shared_policy_budget和阶段seeds。
+traces按phase=branch/selector/shared_policy只保留简要阶段记录：阶段、分支/选择编号、生成上限、结束标记和成本。共同策略的嵌套traces不透传，不返回推理文本、token IDs、prompt或中间state。额外提供selected_branch_index、action_stage_reason、action_stage_*成本、shared_policy_budget和阶段seeds。
+完整推理前缀仅用于内部选支和共同策略调用，本动作不自动保存推理正文到磁盘，也没有公开返回详细推理的开关。
 
 预算恒等式：
 
@@ -109,4 +111,4 @@ C原历史 + 所有K支生成 + 选择器新增控制与生成 + 共同策略新
 
 历史投票单步显式改名为 branch_step_action；旧 run_branch_experiment CLI继续调用此诊断入口，不是新版完整流程。
 SC baseline及其数学等价投票不变。历史A100 smoke只验证旧单步；不能拿来声称新版选择器/共同策略已在真实GPU验证。
-本次完整仓库62项CPU测试通过，不运行GPU。共同策略真实prompt由Chen提供，集成时还需保证同一模型/tokenizer及环境。
+本次完整仓库64项CPU测试通过，不运行GPU。共同策略真实prompt由Chen提供，集成时还需保证同一模型/tokenizer及环境。
