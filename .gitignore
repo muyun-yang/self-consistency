@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-modal/
 .pytest_cache/
 .env
 .env.*
@@ -18,4 +19,5 @@ __pycache__/
 models/
 checkpoints/
 results/baselines/single_sc/runs/
+results/modal_sc_team/
 *.lock

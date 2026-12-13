@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "problems": 200,
+  "correct": 6,
+  "accuracy": 0.03,
+  "average_generated_tokens": 1994.775,
+  "truncation_rate": 0.895,
+  "average_request_latency_seconds": 44.79977642541,
+  "total_recorded_engine_batch_seconds": 4553.405991220995,
+  "total_budget": 2048,
+  "num_samples": 2,
+  "dataset_split": "train",
+  "evaluation_version": "math500-v5-wrapped-labels"
+}
