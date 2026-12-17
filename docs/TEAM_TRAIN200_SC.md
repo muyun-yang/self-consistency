@@ -101,17 +101,44 @@ comparing latency. Different engines/seeds are not claimed to reproduce identica
 
 ## Verified measurements already available
 
-`results/team_train200_sc/` contains the original manifests and summaries for:
+`results/team_train200_sc/` contains the original manifests and summaries for all three
+completed runs. `evidence/runs/` includes their full raw results and exact generated IDs.
 
 | Total B | N | Correct | Accuracy | Mean generated tokens | Mean request latency |
 |---:|---:|---:|---:|---:|---:|
 | 1024 | 2 | 1/200 | 0.5% | 1023.34 | 22.63 s |
 | 2048 | 2 | 6/200 | 3.0% | 1994.78 | 44.80 s |
+| 4096 | 2 | 67/200 | 33.5% | 3469.81 | 79.79 s |
 
-Sample truncation rates were 99.75% and 89.5%; these are budget-limited outcomes, not
-evidence that long reasoning was completed. B=4096 is not yet reported as verified.
-Complete raw responses are retained in the owner's workspace; this release includes
-the lightweight summaries/manifests, not the full raw result archive.
+Sample truncation rates were 99.75%, 89.5% and 57.5%. These are automatic scores under
+shared v5 extraction and grading, not manually corrected accuracy. Truncation and
+answer extraction/parsing both affect the results. These runs vary B with N fixed at 2;
+they do not establish an optimal N or an advantage over a matched Single baseline.
+
+The original raw records cover 600 problem-budget records (1200 sampled outputs) for
+200 distinct questions. CPU replay reproduced all saved texts, extracted answers,
+votes, correctness and cost fields with zero row mismatches. This checks reproducibility
+of the existing automatic metric, not independent semantic correctness or manual audit.
+Do not change human-audit unknown counts to zero on the basis of this replay.
+
+### CPU-only review (no GPU or model weights)
+
+Use a separate environment, with the original grading/tokenizer package pins:
+
+```bash
+python3 -m venv .venv-audit
+source .venv-audit/bin/activate
+python -m pip install -r results/team_train200_sc/evidence/requirements-audit.txt
+python scripts/replay_sc_evidence.py
+```
+
+The script downloads only the pinned tokenizer if missing. Use `--local-files-only`
+when it is already cached. Saved replay reports document actual local package versions;
+the owner's replay used different tokenizer library versions but checked every decoded
+sample against the original raw text. Original grading dependencies matched.
+
+For the complete source snapshot, run hashes and evidence map, see
+[the evidence README](../results/team_train200_sc/evidence/README.md).
 
 Two launcher-only adaptations make this release work in a fresh clone: the default
 dataset points to the bundled 200 questions, and the prompt path points into that bundle.

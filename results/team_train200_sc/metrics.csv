@@ -1,0 +1,4 @@
+total_budget,num_samples,problems,correct,accuracy,average_generated_tokens,average_request_latency_seconds,sample_truncation_rate,recorded_engine_seconds,run_id
+1024,2,200,1,0.005,1023.34,22.625079747994995,0.9975,2263.28908948,sc_team_4aa76d7f778e8865
+2048,2,200,6,0.03,1994.775,44.79977642541,0.895,4553.405991220995,sc_team_f7558219b803ada8
+4096,2,200,67,0.335,3469.805,79.78900359383496,0.575,8846.032468040996,sc_team_2006b502c1cb6d38

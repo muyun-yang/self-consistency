@@ -16,7 +16,7 @@ These runs start from original questions and are separate from Branch/controller
 
 **Start here:** [SC code map, setup and reproducible run guide](docs/TEAM_TRAIN200_SC.md).
 **Shared input:** [fixed 200-question package](counterfactual_pilot_bundle/shared_baseline_train200_v1/README.md).
-**Verified B=1024/2048 summaries:** [results and provenance](results/team_train200_sc/README.md).
+**B=1024/2048/4096 results, raw logs and CPU replay:** [results and provenance](results/team_train200_sc/README.md).
 
 ## Branch action for the team controller
 

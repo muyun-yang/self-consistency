@@ -1,0 +1,802 @@
+[
+  {
+    "batch_first_position": 0,
+    "problem_positions": [
+      0,
+      1
+    ],
+    "engine_wall_seconds": 22.665292132000005
+  },
+  {
+    "batch_first_position": 2,
+    "problem_positions": [
+      2,
+      3
+    ],
+    "engine_wall_seconds": 22.574750976999994
+  },
+  {
+    "batch_first_position": 4,
+    "problem_positions": [
+      4,
+      5
+    ],
+    "engine_wall_seconds": 22.572527898999994
+  },
+  {
+    "batch_first_position": 6,
+    "problem_positions": [
+      6,
+      7
+    ],
+    "engine_wall_seconds": 22.56435899200001
+  },
+  {
+    "batch_first_position": 8,
+    "problem_positions": [
+      8,
+      9
+    ],
+    "engine_wall_seconds": 22.796098457
+  },
+  {
+    "batch_first_position": 10,
+    "problem_positions": [
+      10,
+      11
+    ],
+    "engine_wall_seconds": 22.58562882800001
+  },
+  {
+    "batch_first_position": 12,
+    "problem_positions": [
+      12,
+      13
+    ],
+    "engine_wall_seconds": 22.56608321599998
+  },
+  {
+    "batch_first_position": 14,
+    "problem_positions": [
+      14,
+      15
+    ],
+    "engine_wall_seconds": 22.59862472399999
+  },
+  {
+    "batch_first_position": 16,
+    "problem_positions": [
+      16,
+      17
+    ],
+    "engine_wall_seconds": 22.598603260000004
+  },
+  {
+    "batch_first_position": 18,
+    "problem_positions": [
+      18,
+      19
+    ],
+    "engine_wall_seconds": 22.591502698
+  },
+  {
+    "batch_first_position": 20,
+    "problem_positions": [
+      20,
+      21
+    ],
+    "engine_wall_seconds": 22.66613291499999
+  },
+  {
+    "batch_first_position": 22,
+    "problem_positions": [
+      22,
+      23
+    ],
+    "engine_wall_seconds": 22.51046687799999
+  },
+  {
+    "batch_first_position": 24,
+    "problem_positions": [
+      24,
+      25
+    ],
+    "engine_wall_seconds": 22.90657121999999
+  },
+  {
+    "batch_first_position": 26,
+    "problem_positions": [
+      26,
+      27
+    ],
+    "engine_wall_seconds": 22.70546523600001
+  },
+  {
+    "batch_first_position": 28,
+    "problem_positions": [
+      28,
+      29
+    ],
+    "engine_wall_seconds": 22.622354125000015
+  },
+  {
+    "batch_first_position": 30,
+    "problem_positions": [
+      30,
+      31
+    ],
+    "engine_wall_seconds": 22.518024174999994
+  },
+  {
+    "batch_first_position": 32,
+    "problem_positions": [
+      32,
+      33
+    ],
+    "engine_wall_seconds": 22.55782150700003
+  },
+  {
+    "batch_first_position": 34,
+    "problem_positions": [
+      34,
+      35
+    ],
+    "engine_wall_seconds": 22.522940675999962
+  },
+  {
+    "batch_first_position": 36,
+    "problem_positions": [
+      36,
+      37
+    ],
+    "engine_wall_seconds": 22.555555924000032
+  },
+  {
+    "batch_first_position": 38,
+    "problem_positions": [
+      38,
+      39
+    ],
+    "engine_wall_seconds": 22.67927168099999
+  },
+  {
+    "batch_first_position": 40,
+    "problem_positions": [
+      40,
+      41
+    ],
+    "engine_wall_seconds": 22.7587436849999
+  },
+  {
+    "batch_first_position": 42,
+    "problem_positions": [
+      42,
+      43
+    ],
+    "engine_wall_seconds": 22.641507750000073
+  },
+  {
+    "batch_first_position": 44,
+    "problem_positions": [
+      44,
+      45
+    ],
+    "engine_wall_seconds": 22.610432255999967
+  },
+  {
+    "batch_first_position": 46,
+    "problem_positions": [
+      46,
+      47
+    ],
+    "engine_wall_seconds": 22.57843092199994
+  },
+  {
+    "batch_first_position": 48,
+    "problem_positions": [
+      48,
+      49
+    ],
+    "engine_wall_seconds": 22.62747862599997
+  },
+  {
+    "batch_first_position": 50,
+    "problem_positions": [
+      50,
+      51
+    ],
+    "engine_wall_seconds": 22.620560907000026
+  },
+  {
+    "batch_first_position": 52,
+    "problem_positions": [
+      52,
+      53
+    ],
+    "engine_wall_seconds": 22.60860947599997
+  },
+  {
+    "batch_first_position": 54,
+    "problem_positions": [
+      54,
+      55
+    ],
+    "engine_wall_seconds": 22.635242981000033
+  },
+  {
+    "batch_first_position": 56,
+    "problem_positions": [
+      56,
+      57
+    ],
+    "engine_wall_seconds": 22.589310597999997
+  },
+  {
+    "batch_first_position": 58,
+    "problem_positions": [
+      58,
+      59
+    ],
+    "engine_wall_seconds": 22.539686325000048
+  },
+  {
+    "batch_first_position": 60,
+    "problem_positions": [
+      60,
+      61
+    ],
+    "engine_wall_seconds": 22.496925332999922
+  },
+  {
+    "batch_first_position": 62,
+    "problem_positions": [
+      62,
+      63
+    ],
+    "engine_wall_seconds": 22.532188414000075
+  },
+  {
+    "batch_first_position": 64,
+    "problem_positions": [
+      64,
+      65
+    ],
+    "engine_wall_seconds": 22.676135318999968
+  },
+  {
+    "batch_first_position": 66,
+    "problem_positions": [
+      66,
+      67
+    ],
+    "engine_wall_seconds": 22.729209927999932
+  },
+  {
+    "batch_first_position": 68,
+    "problem_positions": [
+      68,
+      69
+    ],
+    "engine_wall_seconds": 22.578059317999987
+  },
+  {
+    "batch_first_position": 70,
+    "problem_positions": [
+      70,
+      71
+    ],
+    "engine_wall_seconds": 22.650735857999962
+  },
+  {
+    "batch_first_position": 72,
+    "problem_positions": [
+      72,
+      73
+    ],
+    "engine_wall_seconds": 22.72200904099998
+  },
+  {
+    "batch_first_position": 74,
+    "problem_positions": [
+      74,
+      75
+    ],
+    "engine_wall_seconds": 22.762654050999913
+  },
+  {
+    "batch_first_position": 76,
+    "problem_positions": [
+      76,
+      77
+    ],
+    "engine_wall_seconds": 22.554166689999988
+  },
+  {
+    "batch_first_position": 78,
+    "problem_positions": [
+      78,
+      79
+    ],
+    "engine_wall_seconds": 22.57719646800001
+  },
+  {
+    "batch_first_position": 80,
+    "problem_positions": [
+      80,
+      81
+    ],
+    "engine_wall_seconds": 22.612828814999943
+  },
+  {
+    "batch_first_position": 82,
+    "problem_positions": [
+      82,
+      83
+    ],
+    "engine_wall_seconds": 22.580126343000074
+  },
+  {
+    "batch_first_position": 84,
+    "problem_positions": [
+      84,
+      85
+    ],
+    "engine_wall_seconds": 22.593233620000092
+  },
+  {
+    "batch_first_position": 86,
+    "problem_positions": [
+      86,
+      87
+    ],
+    "engine_wall_seconds": 23.398221694999847
+  },
+  {
+    "batch_first_position": 88,
+    "problem_positions": [
+      88,
+      89
+    ],
+    "engine_wall_seconds": 22.675959109000132
+  },
+  {
+    "batch_first_position": 90,
+    "problem_positions": [
+      90,
+      91
+    ],
+    "engine_wall_seconds": 22.79227191200016
+  },
+  {
+    "batch_first_position": 92,
+    "problem_positions": [
+      92,
+      93
+    ],
+    "engine_wall_seconds": 22.728955516000042
+  },
+  {
+    "batch_first_position": 94,
+    "problem_positions": [
+      94,
+      95
+    ],
+    "engine_wall_seconds": 22.67912024400016
+  },
+  {
+    "batch_first_position": 96,
+    "problem_positions": [
+      96,
+      97
+    ],
+    "engine_wall_seconds": 22.66677105099984
+  },
+  {
+    "batch_first_position": 98,
+    "problem_positions": [
+      98,
+      99
+    ],
+    "engine_wall_seconds": 22.65646586999992
+  },
+  {
+    "batch_first_position": 100,
+    "problem_positions": [
+      100,
+      101
+    ],
+    "engine_wall_seconds": 22.590213983000012
+  },
+  {
+    "batch_first_position": 102,
+    "problem_positions": [
+      102,
+      103
+    ],
+    "engine_wall_seconds": 22.521059401000002
+  },
+  {
+    "batch_first_position": 104,
+    "problem_positions": [
+      104,
+      105
+    ],
+    "engine_wall_seconds": 22.54719645399996
+  },
+  {
+    "batch_first_position": 106,
+    "problem_positions": [
+      106,
+      107
+    ],
+    "engine_wall_seconds": 22.53894523100007
+  },
+  {
+    "batch_first_position": 108,
+    "problem_positions": [
+      108,
+      109
+    ],
+    "engine_wall_seconds": 22.538017942999886
+  },
+  {
+    "batch_first_position": 110,
+    "problem_positions": [
+      110,
+      111
+    ],
+    "engine_wall_seconds": 22.657622726
+  },
+  {
+    "batch_first_position": 112,
+    "problem_positions": [
+      112,
+      113
+    ],
+    "engine_wall_seconds": 22.569402141999944
+  },
+  {
+    "batch_first_position": 114,
+    "problem_positions": [
+      114,
+      115
+    ],
+    "engine_wall_seconds": 22.55478773499999
+  },
+  {
+    "batch_first_position": 116,
+    "problem_positions": [
+      116,
+      117
+    ],
+    "engine_wall_seconds": 22.609884915000066
+  },
+  {
+    "batch_first_position": 118,
+    "problem_positions": [
+      118,
+      119
+    ],
+    "engine_wall_seconds": 22.71304431900012
+  },
+  {
+    "batch_first_position": 120,
+    "problem_positions": [
+      120,
+      121
+    ],
+    "engine_wall_seconds": 22.589608290000115
+  },
+  {
+    "batch_first_position": 122,
+    "problem_positions": [
+      122,
+      123
+    ],
+    "engine_wall_seconds": 22.671786225000005
+  },
+  {
+    "batch_first_position": 124,
+    "problem_positions": [
+      124,
+      125
+    ],
+    "engine_wall_seconds": 22.56298010799992
+  },
+  {
+    "batch_first_position": 126,
+    "problem_positions": [
+      126,
+      127
+    ],
+    "engine_wall_seconds": 22.566819892000012
+  },
+  {
+    "batch_first_position": 128,
+    "problem_positions": [
+      128,
+      129
+    ],
+    "engine_wall_seconds": 22.64301069299995
+  },
+  {
+    "batch_first_position": 130,
+    "problem_positions": [
+      130,
+      131
+    ],
+    "engine_wall_seconds": 22.599874581999984
+  },
+  {
+    "batch_first_position": 132,
+    "problem_positions": [
+      132,
+      133
+    ],
+    "engine_wall_seconds": 22.625919632999967
+  },
+  {
+    "batch_first_position": 134,
+    "problem_positions": [
+      134,
+      135
+    ],
+    "engine_wall_seconds": 22.49532602299996
+  },
+  {
+    "batch_first_position": 136,
+    "problem_positions": [
+      136,
+      137
+    ],
+    "engine_wall_seconds": 22.60585309299995
+  },
+  {
+    "batch_first_position": 138,
+    "problem_positions": [
+      138,
+      139
+    ],
+    "engine_wall_seconds": 22.55221315699987
+  },
+  {
+    "batch_first_position": 140,
+    "problem_positions": [
+      140,
+      141
+    ],
+    "engine_wall_seconds": 22.559731306000003
+  },
+  {
+    "batch_first_position": 142,
+    "problem_positions": [
+      142,
+      143
+    ],
+    "engine_wall_seconds": 22.592489532000172
+  },
+  {
+    "batch_first_position": 144,
+    "problem_positions": [
+      144,
+      145
+    ],
+    "engine_wall_seconds": 22.59486670199999
+  },
+  {
+    "batch_first_position": 146,
+    "problem_positions": [
+      146,
+      147
+    ],
+    "engine_wall_seconds": 22.61959523900009
+  },
+  {
+    "batch_first_position": 148,
+    "problem_positions": [
+      148,
+      149
+    ],
+    "engine_wall_seconds": 22.636975371000062
+  },
+  {
+    "batch_first_position": 150,
+    "problem_positions": [
+      150,
+      151
+    ],
+    "engine_wall_seconds": 22.671060177000072
+  },
+  {
+    "batch_first_position": 152,
+    "problem_positions": [
+      152,
+      153
+    ],
+    "engine_wall_seconds": 22.63994026299997
+  },
+  {
+    "batch_first_position": 154,
+    "problem_positions": [
+      154,
+      155
+    ],
+    "engine_wall_seconds": 22.491325810000035
+  },
+  {
+    "batch_first_position": 156,
+    "problem_positions": [
+      156,
+      157
+    ],
+    "engine_wall_seconds": 22.54956391299993
+  },
+  {
+    "batch_first_position": 158,
+    "problem_positions": [
+      158,
+      159
+    ],
+    "engine_wall_seconds": 22.5521277119999
+  },
+  {
+    "batch_first_position": 160,
+    "problem_positions": [
+      160,
+      161
+    ],
+    "engine_wall_seconds": 22.628576988000077
+  },
+  {
+    "batch_first_position": 162,
+    "problem_positions": [
+      162,
+      163
+    ],
+    "engine_wall_seconds": 22.60830686700001
+  },
+  {
+    "batch_first_position": 164,
+    "problem_positions": [
+      164,
+      165
+    ],
+    "engine_wall_seconds": 22.574299414999814
+  },
+  {
+    "batch_first_position": 166,
+    "problem_positions": [
+      166,
+      167
+    ],
+    "engine_wall_seconds": 22.60647889999973
+  },
+  {
+    "batch_first_position": 168,
+    "problem_positions": [
+      168,
+      169
+    ],
+    "engine_wall_seconds": 22.68020824300038
+  },
+  {
+    "batch_first_position": 170,
+    "problem_positions": [
+      170,
+      171
+    ],
+    "engine_wall_seconds": 22.54948482000009
+  },
+  {
+    "batch_first_position": 172,
+    "problem_positions": [
+      172,
+      173
+    ],
+    "engine_wall_seconds": 22.597922500000095
+  },
+  {
+    "batch_first_position": 174,
+    "problem_positions": [
+      174,
+      175
+    ],
+    "engine_wall_seconds": 22.756813058999796
+  },
+  {
+    "batch_first_position": 176,
+    "problem_positions": [
+      176,
+      177
+    ],
+    "engine_wall_seconds": 22.719048509999993
+  },
+  {
+    "batch_first_position": 178,
+    "problem_positions": [
+      178,
+      179
+    ],
+    "engine_wall_seconds": 22.763643162000335
+  },
+  {
+    "batch_first_position": 180,
+    "problem_positions": [
+      180,
+      181
+    ],
+    "engine_wall_seconds": 22.695121495999956
+  },
+  {
+    "batch_first_position": 182,
+    "problem_positions": [
+      182,
+      183
+    ],
+    "engine_wall_seconds": 22.63784670999985
+  },
+  {
+    "batch_first_position": 184,
+    "problem_positions": [
+      184,
+      185
+    ],
+    "engine_wall_seconds": 22.818645394000214
+  },
+  {
+    "batch_first_position": 186,
+    "problem_positions": [
+      186,
+      187
+    ],
+    "engine_wall_seconds": 22.679849113000273
+  },
+  {
+    "batch_first_position": 188,
+    "problem_positions": [
+      188,
+      189
+    ],
+    "engine_wall_seconds": 22.63664837899978
+  },
+  {
+    "batch_first_position": 190,
+    "problem_positions": [
+      190,
+      191
+    ],
+    "engine_wall_seconds": 22.74415989499994
+  },
+  {
+    "batch_first_position": 192,
+    "problem_positions": [
+      192,
+      193
+    ],
+    "engine_wall_seconds": 23.060674564999772
+  },
+  {
+    "batch_first_position": 194,
+    "problem_positions": [
+      194,
+      195
+    ],
+    "engine_wall_seconds": 22.60340950400041
+  },
+  {
+    "batch_first_position": 196,
+    "problem_positions": [
+      196,
+      197
+    ],
+    "engine_wall_seconds": 22.515351625999756
+  },
+  {
+    "batch_first_position": 198,
+    "problem_positions": [
+      198,
+      199
+    ],
+    "engine_wall_seconds": 22.520044122999934
+  }
+]
