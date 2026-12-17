@@ -1,0 +1,151 @@
+{
+  "complete": true,
+  "gpu_generation": false,
+  "analysis": "Post-hoc diagnostics, not predeclared confirmatory trials",
+  "original_metric_unchanged": true,
+  "packages": {
+    "math-verify": "0.9.0",
+    "sympy": "1.14.0",
+    "latex2sympy2_extended": "1.11.0",
+    "antlr4-python3-runtime": "4.13.2"
+  },
+  "eos_rule": "(?:<\\|im_end\\|>|<\\|endoftext\\|>)\\s*$",
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 42,
+  "intervals_note": "Within the fixed problem set; not uncertainty over seeds or grading correctness",
+  "first_sample_note": "First sample of the existing N=2 run at B/2; NOT a new N=1 full-budget baseline",
+  "oracle_note": "Uses gold to choose a successful parseable sample; diagnostic upper bound, not a deployable method",
+  "exact_vote_note": "Same originally parseable candidate set; strings only replace equivalence grouping",
+  "cleaned_note": "Only trailing Qwen EOS spellings removed; unchanged gold and Math-Verify. No global evaluator repair or BF/controller rescoring.",
+  "runs": [
+    {
+      "budget": 1024,
+      "run_id": "sc_team_4aa76d7f778e8865",
+      "problems": 200,
+      "samples": 400,
+      "original_correct": 1,
+      "original_accuracy": 0.005,
+      "original_wilson_95": [
+        0.0008831687156009814,
+        0.02777370439789293
+      ],
+      "thinking_ended": 5,
+      "length_limited": 399,
+      "extracted": 1,
+      "parsed": 1,
+      "original_problem_categories": {
+        "no_parseable_candidate": 199,
+        "tie": 0,
+        "selected_incorrect": 0,
+        "selected_correct": 1
+      },
+      "cleaned_problem_categories": {
+        "no_parseable_candidate": 199,
+        "tie": 0,
+        "selected_incorrect": 0,
+        "selected_correct": 1
+      },
+      "first_stored_sample_correct": 0,
+      "oracle_any_stored_sample_correct": 1,
+      "exact_vote_correct": 1,
+      "terminal_cleaned_samples": 1,
+      "cleaned_parsed": 1,
+      "eos_cleaned_correct": 1,
+      "eos_cleaned_accuracy": 0.005,
+      "eos_cleaned_answer_available": 1,
+      "cleaned_gains": 0,
+      "cleaned_losses": 0,
+      "cleaned_minus_original_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "input_results_sha256": "9d8a1d2aee2af9000a4790c35f37c267f6c8438fdf681c8e75de8a1f8d36f088"
+    },
+    {
+      "budget": 2048,
+      "run_id": "sc_team_f7558219b803ada8",
+      "problems": 200,
+      "samples": 400,
+      "original_correct": 6,
+      "original_accuracy": 0.03,
+      "original_wilson_95": [
+        0.013820314340111346,
+        0.06389429245451925
+      ],
+      "thinking_ended": 87,
+      "length_limited": 358,
+      "extracted": 40,
+      "parsed": 8,
+      "original_problem_categories": {
+        "no_parseable_candidate": 194,
+        "tie": 0,
+        "selected_incorrect": 0,
+        "selected_correct": 6
+      },
+      "cleaned_problem_categories": {
+        "no_parseable_candidate": 175,
+        "tie": 1,
+        "selected_incorrect": 1,
+        "selected_correct": 23
+      },
+      "first_stored_sample_correct": 5,
+      "oracle_any_stored_sample_correct": 6,
+      "exact_vote_correct": 5,
+      "terminal_cleaned_samples": 33,
+      "cleaned_parsed": 39,
+      "eos_cleaned_correct": 23,
+      "eos_cleaned_accuracy": 0.115,
+      "eos_cleaned_answer_available": 24,
+      "cleaned_gains": 17,
+      "cleaned_losses": 0,
+      "cleaned_minus_original_bootstrap95": [
+        0.05,
+        0.125
+      ],
+      "input_results_sha256": "bfdc92d6356799f72797d621d4eacb0a516b24f59677665132bc4303712e810a"
+    },
+    {
+      "budget": 4096,
+      "run_id": "sc_team_2006b502c1cb6d38",
+      "problems": 200,
+      "samples": 400,
+      "original_correct": 67,
+      "original_accuracy": 0.335,
+      "original_wilson_95": [
+        0.2732408697841632,
+        0.40297808792033485
+      ],
+      "thinking_ended": 199,
+      "length_limited": 230,
+      "extracted": 163,
+      "parsed": 101,
+      "original_problem_categories": {
+        "no_parseable_candidate": 133,
+        "tie": 0,
+        "selected_incorrect": 0,
+        "selected_correct": 67
+      },
+      "cleaned_problem_categories": {
+        "no_parseable_candidate": 107,
+        "tie": 1,
+        "selected_incorrect": 1,
+        "selected_correct": 91
+      },
+      "first_stored_sample_correct": 52,
+      "oracle_any_stored_sample_correct": 67,
+      "exact_vote_correct": 66,
+      "terminal_cleaned_samples": 64,
+      "cleaned_parsed": 163,
+      "eos_cleaned_correct": 91,
+      "eos_cleaned_accuracy": 0.455,
+      "eos_cleaned_answer_available": 92,
+      "cleaned_gains": 24,
+      "cleaned_losses": 0,
+      "cleaned_minus_original_bootstrap95": [
+        0.075,
+        0.17
+      ],
+      "input_results_sha256": "0759969b6a048b8ae7c1b9f4dfc49abdb1ae325628839461e97d9e2f207f4d06"
+    }
+  ]
+}

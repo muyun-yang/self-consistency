@@ -149,3 +149,12 @@ from the original collection workspace. Use those jobs' original source to resum
 The frozen data package contains its original build script as provenance; regenerating
 it requires the original reference/exclusion files and collection workspace. Those are
 not necessary for running the already packaged SC inputs.
+
+## Additional CPU diagnostics (December 16)
+
+See [SC follow-up guide](../scripts/SC_FINAL_FOLLOWUP.md) and
+[diagnostic report](../results/sc_diagnostics_20261216/REPORT.md) for the answer
+funnel, first stored sample, exact versus mathematical vote, gold oracle, and
+terminal-marker sensitivity. None rewrites original result files or changes
+the default v5 evaluator. CPU-only replay uses the original grading dependencies.
+Corrected scores require the same repair and rescoring for all methods.

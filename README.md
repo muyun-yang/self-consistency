@@ -18,6 +18,24 @@ These runs start from original questions and are separate from Branch/controller
 **Shared input:** [fixed 200-question package](counterfactual_pilot_bundle/shared_baseline_train200_v1/README.md).
 **B=1024/2048/4096 results, raw logs and CPU replay:** [results and provenance](results/team_train200_sc/README.md).
 
+## SC saved-output diagnostics and Single follow-up
+
+[Diagnostic results](results/sc_diagnostics_20261216/REPORT.md) and
+[reproduction / follow-up instructions](scripts/SC_FINAL_FOLLOWUP.md) are included.
+The CPU-only script `scripts/analyze_sc_diagnostics.py` uses the bundled raw run
+records under `results/team_train200_sc/evidence/runs/` in a fresh clone.
+
+Original shared-v5 scores remain **0.5% / 3.0% / 33.5%**. A separate post-hoc
+analysis strips only trailing Qwen EOS markers from isolated answer strings and
+obtains **0.5% / 11.5% / 45.5%**. These are sensitivity scores, not a uniform
+corrected cross-method comparison or a new model-generation experiment.
+No default extractor or scoring rule has been changed. First stored sample and
+gold-oracle analyses are diagnostics, not full-budget Single baselines.
+
+`scripts/run_sc_single_followup.sh` prepares a matched N=1 control on the same
+200 questions and L40S setup. It defaults to plan-only; `--submit` explicitly
+requests a billed GPU run. No new N=1 measurements are claimed in this release.
+
 ## Branch action for the team controller
 
 The current Branch action performs **natural branching -> same-base-model branch
