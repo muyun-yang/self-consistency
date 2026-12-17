@@ -197,3 +197,7 @@ python -m src.experiments.rescore_math500 PATH_TO_SINGLE.csv PATH_TO_SC.csv
 are truncated, so these scores mainly measure truncation. A possible L4 / 14B 4-bit
 experiment still needs quantized-loading code and its own recorded configuration;
 these commands do not enable quantization.
+
+## License
+
+Original code is provided under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dataset, checkpoint and dependency terms.
